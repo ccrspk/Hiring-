@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TERRA &amp; CIELO | Dubai Real Estate</title>
+<meta name="description" content="TERRA & CIELO, Dubai real estate. Our new website is coming soon. Now hiring: Real Estate Broker and Office Administrator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2A4A;--cream:#F6F1EB;--sand:#E2DDD6;--gold:#B8973A;--slate:#4A5F7A;--white:#fff;--err:#8a2f2f;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--navy);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+.bar{background:var(--navy);color:var(--cream);padding:14px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:center}
+.bar p{margin:0;font-size:14px;letter-spacing:.04em;color:var(--sand)}
+.cd{display:flex;gap:18px}
+.cd div{text-align:center;min-width:48px}
+.cd b{display:block;font:600 28px/1 var(--serif);color:var(--gold)}
+.cd span{font-size:11px;letter-spacing:.08em;color:var(--sand)}
+
+.hero{padding:96px 0 80px;text-align:center;border-bottom:1px solid var(--sand)}
+.brand{font:600 clamp(40px,8vw,76px)/1.05 var(--serif);letter-spacing:.14em;margin:0}
+.brand i{font-style:normal;color:var(--gold)}
+.hero p{max-width:520px;margin:20px auto 0;color:var(--slate);font-size:18px}
+.rule{width:56px;height:2px;background:var(--gold);margin:28px auto 0}
+
+.careers{padding:72px 0 96px}
+.careers h2.sec{font:600 38px/1.15 var(--serif);text-align:center;margin:0}
+.careers .lead{text-align:center;color:var(--slate);margin:8px 0 36px}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--white);border:1px solid var(--sand);border-top:3px solid var(--gold);border-radius:4px;padding:34px;display:flex;flex-direction:column}
+.card h3{font:600 30px/1.15 var(--serif);margin:0 0 4px}
+.card .tag{color:var(--gold);font-weight:600;font-size:14px;margin:0 0 14px}
+.card p{margin:0;color:var(--slate)}
+.card ul{margin:14px 0 24px;padding-left:18px;color:var(--slate);font-size:15px;flex:1}
+.btn{display:inline-block;background:var(--navy);color:var(--cream);border:1px solid var(--navy);padding:15px 34px;font:600 14px var(--sans);letter-spacing:.12em;cursor:pointer;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
+.card .btn{align-self:flex-start}
+footer{background:var(--navy);color:var(--sand);text-align:center;padding:28px 24px;font-size:14px}
+footer a{color:var(--gold);text-decoration:none}
+
+.ov{position:fixed;inset:0;background:rgba(27,42,74,.72);display:none;z-index:50;overflow-y:auto;padding:24px 12px}
+.ov.on{display:block}
+.modal{background:var(--cream);max-width:780px;margin:0 auto;border-radius:4px;position:relative}
+.mh{background:var(--navy);color:var(--cream);padding:28px 56px 24px 32px;border-radius:4px 4px 0 0;border-bottom:3px solid var(--gold)}
+.mh h2{font:600 30px/1.1 var(--serif);margin:0 0 4px}
+.mh p{margin:0;color:var(--sand);font-size:14px}
+.x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--cream);font-size:30px;cursor:pointer;line-height:1}
+form{padding:8px 32px 32px}
+fieldset{border:0;padding:0;margin:28px 0 0;min-width:0}
+legend{font:600 22px var(--serif);padding:0 0 8px;width:100%;border-bottom:1px solid var(--sand);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.f.full{grid-column:1/-1}
+label.l,.f>.l{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.l em{color:var(--gold);font-style:normal;margin-left:3px}
+.l small{color:var(--slate);font-weight:400}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],select,textarea{
+width:100%;background:var(--white);border:1px solid var(--sand);border-radius:2px;padding:11px 12px;font:inherit;color:var(--navy);min-height:44px}
+select{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,var(--slate) 50%),linear-gradient(135deg,var(--slate) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(184,151,58,.2)}
+.opts{display:flex;gap:10px 20px;flex-wrap:wrap;min-height:44px;align-items:center}
+.opts label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chips label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;background:var(--white);border:1px solid var(--sand);border-radius:2px;padding:9px 10px}
+.chips label:has(input:checked){border-color:var(--gold);background:#fbf7ec}
+.opts input,.chips input,.chk input{accent-color:var(--navy);width:18px;height:18px;flex:none}
+.file{background:var(--white);border:1px dashed var(--slate);border-radius:2px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.file .btn{padding:10px 18px;font-size:12px}
+.fn{font-size:14px;color:var(--slate);word-break:break-all}
+.fn.ok{color:var(--navy);font-weight:500}.fn.ok:before{content:"\2713  ";color:var(--gold)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:14px}
+.chk input{margin-top:3px}
+.err{display:none;color:var(--err);font-size:13px;margin-top:5px}
+.bad>.err{display:block}
+.bad input:not([type=checkbox]):not([type=radio]),.bad select,.bad textarea,.bad .file{border-color:var(--err)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.note{font-size:13px;color:var(--slate);margin:18px 0 0;text-align:center}
+.sub{margin-top:24px;text-align:center}
+.sub .btn{width:100%;max-width:360px}
+.alert{display:none;background:#f4e3e3;border:1px solid var(--err);color:var(--err);padding:12px 14px;margin-top:18px;font-size:14px;border-radius:2px}
+.alert a{color:var(--err);font-weight:600}
+.done{display:none;padding:56px 32px;text-align:center}
+.done h3{font:600 30px/1.2 var(--serif);margin:0 0 16px;letter-spacing:.04em}
+.done p{max-width:480px;margin:10px auto;color:var(--slate)}
+.tick{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-size:28px;line-height:52px;margin:0 auto 20px}
+@media(max-width:700px){.jobs{grid-template-columns:1fr}.card{padding:26px 22px}.grid{grid-template-columns:1fr}form{padding:4px 20px 28px}.mh{padding:24px 50px 20px 20px}.hero{padding:64px 0 56px}.cd{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <p>Our new website launches in</p>
+  <div class="cd" role="timer" aria-live="off">
+    <div><b id="d">00</b><span>DAYS</span></div><div><b id="h">00</b><span>HOURS</span></div>
+    <div><b id="m">00</b><span>MINUTES</span></div><div><b id="s">00</b><span>SECONDS</span></div>
+  </div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1 class="brand">TERRA <i>&amp;</i> CIELO</h1>
+  <div class="rule"></div>
+  <p>Dubai real estate, thoughtfully built. Our new website is on its way.</p>
+</div></header>
+
+<main>
+<section class="careers" id="careers"><div class="wrap">
+  <h2 class="sec">Join our team</h2>
+  <p class="lead">We are hiring for two positions in Dubai. Choose the role that fits you.</p>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+</main>
+
+<footer>&copy; <span id="yr"></span> TERRA &amp; CIELO. All rights reserved. &middot; <a href="mailto:info@terracielo.ae">info@terracielo.ae</a></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="modal">
+  <button class="x" id="close" type="button" aria-label="Close application form">&times;</button>
+  <div class="mh"><h2 id="mt"></h2><p>TERRA &amp; CIELO Recruitment &middot; Fields marked <span style="color:var(--gold)">*</span> are required</p></div>
+  <form id="form" novalidate autocomplete="on">
+    <div id="fields"></div>
+    <div class="chk"><input type="checkbox" id="accurate"><label for="accurate">I confirm that the information I have provided is accurate and complete. <em style="color:var(--gold);font-style:normal">*</em></label></div>
+    <div class="f" data-wrap="accurate"><span class="err">Please confirm your information is accurate.</span></div>
+    <div class="chk"><input type="checkbox" id="consent"><label for="consent">I consent to TERRA &amp; CIELO processing my personal information for recruitment purposes. <em style="color:var(--gold);font-style:normal">*</em></label></div>
+    <div class="f" data-wrap="consent"><span class="err">Consent is required to submit your application.</span></div>
+    <div class="hp" aria-hidden="true"><label>Leave blank<input type="text" id="honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="alert" id="alert" role="alert"></div>
+    <div class="sub"><button class="btn" id="submit" type="submit">SUBMIT APPLICATION</button></div>
+    <p class="note">Your details and CV are sent securely to our recruitment team and used only for this vacancy.</p>
+  </form>
+  <div class="done" id="done" tabindex="-1">
+    <div class="tick">&#10003;</div>
+    <h3>APPLICATION SUBMITTED SUCCESSFULLY!</h3>
+    <p>Thank you for your interest in joining TERRA &amp; CIELO.</p>
+    <p>We have received your application and appreciate your interest in becoming part of our team.</p>
+    <p>Our recruitment team will review your application and contact shortlisted candidates.</p>
+    <p><button class="btn ghost" id="done-close" type="button" style="margin-top:18px">CLOSE</button></p>
+  </div>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script>
+/* ================= CONFIGURATION ================= */
+const CONFIG={
+  launchDate:"2026-12-18T09:00:00+04:00",   // 15 days from 3 Dec 2026 (Dubai time). Change if you publish later.
+  primaryEmail:"info@terracielo.ae",
+  ccEmail:"admin@terra.cielo.ae",
+  maxCvMB:5,
+  minFillSeconds:25
+};
+
+/* ================= OPTION LISTS ================= */
+const L=(s)=>s.split("|");
+const NAT=L("Emirati|Afghan|Algerian|American|Australian|Bangladeshi|Bahraini|British|Canadian|Chinese|Egyptian|Ethiopian|Filipino|French|German|Ghanaian|Indian|Indonesian|Iranian|Iraqi|Italian|Jordanian|Kenyan|Kuwaiti|Lebanese|Moroccan|Nepali|Nigerian|Omani|Pakistani|Palestinian|Qatari|Romanian|Russian|Saudi|South African|Sri Lankan|Sudanese|Syrian|Tunisian|Turkish|Ugandan|Ukrainian|Yemeni|Other");
+const LOC=L("Abu Dhabi|Dubai|Sharjah|Ajman|Umm Al Quwain|Ras Al Khaimah|Fujairah|Outside UAE");
+const EDU=L("High School|Diploma|Bachelor's Degree|Master's Degree|Doctorate|Other");
+const LANGS=L("English|Arabic|Hindi|Urdu|Russian|Chinese|French|Persian|Tagalog|Malayalam|Other");
+const ENG=L("Basic|Intermediate|Good|Fluent|Native");
+const RATE=L("Beginner|Intermediate|Advanced|Expert");
+const YN=L("Yes|No");
+const EXP=L("No experience|Less than 1 year|1 to 2 years|3 to 5 years|6 to 10 years|More than 10 years");
+const VISA=L("Employment Visa|Residence Visa (Family)|Golden Visa|Freelance Visa|Visit Visa|Cancelled Visa|Outside UAE / No Visa");
+const NOTICE=L("Immediate|1 Week|2 Weeks|1 Month|2 Months|3 Months");
+const JOIN=L("Immediately|Within 1 week|Within 2 weeks|Within 1 month|Within 2 months|Within 3 months");
+
+/* Reusable blocks. t: text|email|tel|url|select|radio|multi|textarea|file ; r:1 = required ; w:1 = full width */
+const PERSONAL=["A. Personal Information",[
+ {n:"Full Name",t:"text",r:1,ac:"name"},{n:"Email Address",t:"email",r:1,ac:"email"},
+ {n:"Contact Number",t:"tel",r:1,ac:"tel",ph:"+971 5X XXX XXXX"},{n:"WhatsApp Number",t:"tel",ph:"+971 5X XXX XXXX"},
+ {n:"Nationality",t:"select",o:NAT,r:1},{n:"Current Location",t:"select",o:LOC,r:1}]];
+const EDUC=["B. Education and Languages",[
+ {n:"Highest Education Level",t:"select",o:EDU,r:1},{n:"Field of Study",t:"text"},
+ {n:"Languages Known",t:"multi",o:LANGS,r:1,w:1},{n:"English Proficiency",t:"select",o:ENG,r:1}]];
+const DOCS=["F. Documents",[
+ {n:"Updated CV / Resume",t:"file",r:1,w:1,hint:"PDF preferred, max "+CONFIG.maxCvMB+" MB"},
+ {n:"LinkedIn Profile",t:"url",w:1,ph:"https://linkedin.com/in/yourname"}]];
+
+/* ================= VACANCIES (add or edit here) ================= */
+const JOBS=[
+{
+ id:"broker",title:"Real Estate Broker",sub:"Male / Female \u00b7 Dubai, UAE",
+ points:["Advise buyers, sellers, landlords and tenants","Generate leads and close sales and leasing deals","RERA BRN card holders are preferred"],
+ sections:[PERSONAL,EDUC,
+  ["C. Real Estate Experience",[
+   {n:"Do you hold a valid RERA BRN card?",t:"select",o:["Yes","No","In progress"],r:1},{n:"RERA BRN Number",t:"text"},
+   {n:"Years of Real Estate Experience",t:"select",o:EXP,r:1},{n:"Years of Dubai Market Experience",t:"select",o:EXP},
+   {n:"Specialisation",t:"multi",o:L("Off-plan Sales|Secondary Sales|Leasing|Commercial|Luxury and Villas|Investment Advisory"),w:1},
+   {n:"Areas of Expertise",t:"multi",o:L("Downtown Dubai|Dubai Marina|Palm Jumeirah|Business Bay|JVC|Dubai Hills|Dubai South|Other Areas"),w:1},
+   {n:"Deals Closed in Last 12 Months",t:"select",o:L("None|1 to 3|4 to 10|11 to 25|More than 25")},
+   {n:"Total Sales Value Closed (AED)",t:"select",o:L("None|Below 5 million|5 to 20 million|20 to 50 million|Above 50 million")},
+   {n:"Do you have your own client database?",t:"radio",o:YN},{n:"Previous Brokerage / Company",t:"text"},
+   {n:"Previous Job Title",t:"text"}]],
+  ["D. Skills",[
+   {n:"CRM and Property Portals",t:"multi",o:L("Bitrix24|Salesforce|HubSpot|Property Finder|Bayut|Dubizzle|MS Office|Canva"),w:1},
+   {n:"Communication Skills",t:"select",o:RATE},{n:"Negotiation Skills",t:"select",o:RATE},
+   {n:"Valid UAE Driving Licence",t:"radio",o:YN},{n:"Own Vehicle",t:"radio",o:YN},
+   {n:"Other Relevant Skills",t:"textarea",w:1}]],
+  ["E. Employment Information",[
+   {n:"Current UAE Visa Status",t:"select",o:VISA},{n:"Notice Period",t:"select",o:NOTICE,r:1},
+   {n:"Expected Monthly Basic Salary (AED)",t:"select",o:L("Commission only|3,000 to 5,000|5,000 to 8,000|8,000 to 12,000|Above 12,000"),r:1},
+   {n:"Expected Commission Structure",t:"select",o:L("Standard market commission|Higher commission, lower basic|Open to discussion"),r:1},
+   {n:"Available Joining Date",t:"select",o:JOIN,r:1}]],
+  DOCS]
+},
+{
+ id:"admin",title:"Office Administrator",sub:"Male / Female \u00b7 Dubai, UAE",
+ points:["Support daily office operations and the sales team","Manage correspondence, documents and scheduling","Real estate experience is an advantage"],
+ sections:[PERSONAL,EDUC,
+  ["C. Professional Experience",[
+   {n:"Previous work experience",t:"radio",o:YN},{n:"Total Years of Experience",t:"select",o:EXP},
+   {n:"Previous Job Title",t:"text"},{n:"Previous Company",t:"text"},
+   {n:"Office administration experience",t:"radio",o:YN},{n:"Real estate industry experience",t:"radio",o:YN}]],
+  ["D. Skills",[
+   {n:"Computer Skills",t:"multi",o:L("MS Word|MS Excel|MS PowerPoint|Outlook / Email|Google Workspace|CRM Software|Data Entry|Typing"),w:1},
+   {n:"Communication Skills",t:"select",o:RATE},{n:"Administrative Skills",t:"select",o:RATE},
+   {n:"Other Relevant Skills",t:"textarea",w:1}]],
+  ["E. Employment Information",[
+   {n:"Current UAE Visa Status",t:"select",o:VISA},{n:"Notice Period",t:"select",o:NOTICE,r:1},
+   {n:"Expected Monthly Salary (AED)",t:"select",o:L("Below 3,000|3,000 to 4,000|4,000 to 5,000|5,000 to 6,000|6,000 to 8,000|Above 8,000"),r:1},
+   {n:"Available Joining Date",t:"select",o:JOIN,r:1}]],
+  DOCS]
+}];
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+$("#yr").textContent=new Date().getFullYear();
+
+/* Countdown */
+(function(){const end=new Date(CONFIG.launchDate).getTime();
+ function tick(){const t=Math.max(0,end-Date.now());
+  $("#d").textContent=pad(Math.floor(t/864e5));$("#h").textContent=pad(Math.floor(t%864e5/36e5));
+  $("#m").textContent=pad(Math.floor(t%36e5/6e4));$("#s").textContent=pad(Math.floor(t%6e4/1e3))}
+ tick();setInterval(tick,1000)})();
+
+/* Job cards */
+$("#jobs").innerHTML=JOBS.map(j=>`<article class="card"><p class="tag">Now hiring</p><h3>${j.title}</h3><p>${j.sub}</p>
+<ul>${j.points.map(p=>`<li>${p}</li>`).join("")}</ul><button class="btn" type="button" data-job="${j.id}">APPLY NOW</button></article>`).join("");
+$("#jobs").addEventListener("click",e=>{const b=e.target.closest("[data-job]");if(b)openM(JOBS.find(j=>j.id===b.dataset.job))});
+
+/* Render form for a job */
+let job,opened=0,lastFocus;
+function render(){
+ $("#fields").innerHTML=job.sections.map(([title,fs])=>`<fieldset><legend>${title}</legend><div class="grid">`+fs.map(f=>{
+  const id="f-"+slug(f.n),req=f.r?"<em>*</em>":" <small>(optional)</small>",ph=f.ph?` placeholder="${f.ph}"`:"";
+  let ctl;
+  if(f.t==="select")ctl=`<select id="${id}">${'<option value="">Select</option>'+f.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+  else if(f.t==="radio")ctl=`<div class="opts">${f.o.map(o=>`<label><input type="radio" name="${id}" value="${o}"> ${o}</label>`).join("")}</div>`;
+  else if(f.t==="multi")ctl=`<div class="chips">${f.o.map(o=>`<label><input type="checkbox" name="${id}" value="${o}"> ${o}</label>`).join("")}</div>`;
+  else if(f.t==="textarea")ctl=`<textarea id="${id}"${ph} maxlength="1000"></textarea>`;
+  else if(f.t==="file")ctl=`<div class="file"><button type="button" class="btn ghost" id="pick">CHOOSE FILE</button><span class="fn" id="fname">No file selected. ${f.hint}</span><input type="file" id="${id}" accept="application/pdf,.pdf,.doc,.docx" hidden></div>`;
+  else ctl=`<input type="${f.t}" id="${id}"${ph}${f.ac?` autocomplete="${f.ac}"`:""} maxlength="200">`;
+  const group=f.t==="radio"||f.t==="multi"||f.t==="file";
+  const lab=group?`<span class="l">${f.n}${req}</span>`:`<label class="l" for="${id}">${f.n}${req}</label>`;
+  return `<div class="f${f.w?" full":""}" data-n="${esc(f.n)}" data-s="${esc(title)}" data-t="${f.t}" data-id="${id}"${f.r?' data-r="1"':""}>${lab}${ctl}<span class="err"></span></div>`}).join("")+`</div></fieldset>`).join("");
+}
+function openM(j){job=j;lastFocus=document.activeElement;render();
+ $("#mt").textContent="Application: "+j.title;$("#form").style.display="";$("#done").style.display="none";
+ $("#alert").style.display="none";$("#accurate").checked=$("#consent").checked=false;
+ document.querySelectorAll("[data-wrap]").forEach(w=>w.classList.remove("bad"));
+ $("#submit").disabled=false;$("#submit").textContent="SUBMIT APPLICATION";
+ $("#ov").classList.add("on");document.body.style.overflow="hidden";$("#ov").scrollTop=0;opened=Date.now();$("#close").focus()}
+function closeM(){$("#ov").classList.remove("on");document.body.style.overflow="";lastFocus&&lastFocus.focus()}
+$("#close").onclick=closeM;$("#done-close").onclick=closeM;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains("on"))closeM()});
+
+/* File picker (delegated) */
+$("#fields").addEventListener("click",e=>{if(e.target.id==="pick")$("#fields input[type=file]").click()});
+$("#fields").addEventListener("change",e=>{const el=e.target;
+ if(el.type==="file"){const f=el.files[0],n=$("#fname");
+  if(!f){n.textContent="No file selected.";n.className="fn"}
+  else{n.textContent=f.name+" ("+(f.size/1048576).toFixed(2)+" MB) selected";n.className="fn ok"}}
+ const b=el.closest(".f");if(b&&(b.classList.contains("bad")||el.type==="file"))validate(b)});
+$("#fields").addEventListener("blur",e=>{const b=e.target.closest&&e.target.closest(".f");if(b&&e.target.matches("input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea"))validate(b)},true);
+
+/* Validation */
+function setErr(b,m){b.classList.toggle("bad",!!m);b.querySelector(".err").textContent=m||""}
+function val(b){const t=b.dataset.t;
+ if(t==="radio"){const c=b.querySelector("input:checked");return c?c.value:""}
+ if(t==="multi")return[...b.querySelectorAll("input:checked")].map(c=>c.value).join(", ");
+ if(t==="file")return"";
+ return b.querySelector("input,select,textarea").value.trim()}
+function validate(b){
+ const t=b.dataset.t,n=b.dataset.n,r=b.dataset.r,v=val(b);let m="";
+ if(t==="file"){const f=b.querySelector("input").files[0];
+  if(!f)m="Please upload your CV.";
+  else if(!/\.(pdf|docx?)$/i.test(f.name))m="Unsupported file. Please upload a PDF (or Word) file.";
+  else if(f.size>CONFIG.maxCvMB*1048576)m="File is too large. Maximum size is "+CONFIG.maxCvMB+" MB.";
+  else if(!f.size)m="This file is empty. Please choose another."}
+ else if(r&&!v)m=(t==="text"||t==="email"||t==="tel"||t==="textarea"?"Please enter: ":"Please select: ")+n.replace(/\?$/,"")+".";
+ else if(v){
+  if(t==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))m="Enter a valid email address, e.g. name@example.com.";
+  if(t==="tel"&&(!/^\+?[\d\s\-()]{7,20}$/.test(v)||v.replace(/\D/g,"").length<7))m="Enter a valid phone number, e.g. +971 50 123 4567.";
+  if(t==="url"&&!/^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(v))m="Enter a full link starting with https://";
+  if(n==="Full Name"&&v.length<3)m="Enter your full name."}
+ setErr(b,m);return!m}
+function checkBox(id){const c=$("#"+id);document.querySelector(`[data-wrap=${id}]`).classList.toggle("bad",!c.checked);return c.checked}
+
+/* ================= PDF BUILDER ================= */
+function makePDF(rows,ref,stamp,cvName){
+ const doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});
+ const W=595,H=842,M=42,LW=170,navy=[27,42,74],gold=[184,151,58],sand=[226,221,214],slate=[74,95,122],cream=[246,241,235];
+ let y=0;
+ function head(first){
+  doc.setFillColor(...navy);doc.rect(0,0,W,first?96:46,"F");doc.setFillColor(...gold);doc.rect(0,first?96:46,W,3,"F");
+  doc.setTextColor(...cream);doc.setFont("times","bold");doc.setFontSize(first?24:14);doc.text("TERRA & CIELO",M,first?42:29);
+  doc.setFont("helvetica","normal");doc.setFontSize(9);
+  if(first){doc.text("RECRUITMENT APPLICATION",M,62);doc.text("Ref: "+ref,W-M,42,{align:"right"});doc.text(stamp,W-M,62,{align:"right"});y=132}
+  else{doc.text(job.title+" | "+ref,W-M,29,{align:"right"});y=76}}
+ head(true);
+ const name=(rows.find(r=>r[1]==="Full Name")||[])[2]||"";
+ doc.setTextColor(...navy);doc.setFont("times","bold");doc.setFontSize(22);doc.text(job.title,M,y);y+=22;
+ doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(...slate);doc.text("Applicant: "+name,M,y);y+=12;
+ let cur="";
+ rows.forEach(([s,k,v])=>{
+  const lines=doc.splitTextToSize(v||"-",W-2*M-LW-10),h=Math.max(1,lines.length)*13+9;
+  if(s!==cur){ if(y+h+50>H-50){doc.addPage();head(false)} y+=20;doc.setFont("times","bold");doc.setFontSize(15);doc.setTextColor(...navy);doc.text(s,M,y);
+   doc.setDrawColor(...gold);doc.setLineWidth(1);doc.line(M,y+5,W-M,y+5);y+=22;cur=s}
+  if(y+h>H-50){doc.addPage();head(false)}
+  doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...slate);doc.text(k.toUpperCase().slice(0,34),M,y);
+  doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(...navy);doc.text(lines,M+LW,y);
+  y+=h;doc.setDrawColor(...sand);doc.setLineWidth(.5);doc.line(M,y-9,W-M,y-9)});
+ y+=14;if(y>H-80){doc.addPage();head(false)}
+ doc.setFont("helvetica","italic");doc.setFontSize(9);doc.setTextColor(...slate);
+ doc.text("CV attached separately: "+cvName,M,y);doc.text("Applicant confirmed accuracy of information and consented to processing for recruitment.",M,y+13);
+ const n=doc.getNumberOfPages();
+ for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setFont("helvetica","normal");doc.setTextColor(...slate);doc.text("Confidential | TERRA & CIELO Recruitment | Page "+i+" of "+n,W/2,H-24,{align:"center"})}
+ return doc.output("blob")}
+
+/* ================= SUBMIT ================= */
+const form=$("#form"),btn=$("#submit"),box=$("#alert");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();box.style.display="none";
+ let first=null,ok=true;
+ document.querySelectorAll("#fields .f").forEach(b=>{if(!validate(b)){ok=false;first=first||b}});
+ ["accurate","consent"].forEach(id=>{if(!checkBox(id)){ok=false;first=first||$("#"+id)}});
+ if(!ok){first.scrollIntoView({behavior:"smooth",block:"center"});return}
+
+ /* collect answers */
+ const rows=[];document.querySelectorAll("#fields .f").forEach(b=>{if(b.dataset.t!=="file")rows.push([b.dataset.s,b.dataset.n,val(b)])});
+ const get=k=>(rows.find(r=>r[1]===k)||[])[2]||"";
+ const name=get("Full Name"),email=get("Email Address"),phone=get("Contact Number");
+ const cv=$("#fields input[type=file]").files[0];
+
+ if($("#honey").value||(Date.now()-opened)/1000<CONFIG.minFillSeconds){showDone();return}  /* bots: silently dropped */
+ const key="tc_applied_"+job.id+"_"+email.toLowerCase();
+ try{if(localStorage.getItem(key)){fail("You have already applied for this position with this email address. We have your application.");return}}catch(_){}
+
+ btn.disabled=true;btn.textContent="SENDING...";
+ const stamp=new Date().toLocaleString("en-GB",{timeZone:"Asia/Dubai",dateStyle:"medium",timeStyle:"short"})+" (Dubai)";
+ const ref="TC-"+job.id.slice(0,3).toUpperCase()+"-"+Date.now().toString(36).toUpperCase();
+ const fd=new FormData();
+ fd.append("Position",job.title);fd.append("Reference",ref);fd.append("Submitted",stamp);
+ rows.forEach(([s,k,v])=>fd.append(k,v||"-"));
+ fd.append("CV file",cv.name);
+ fd.append("attachment",cv,cv.name);
+ try{
+  const pdf=makePDF(rows,ref,stamp,cv.name);
+  fd.append("application_pdf",pdf,`Application_${slug(job.title)}_${slug(name)}.pdf`);
+ }catch(_){ /* PDF library blocked: the email table and CV are still sent */ }
+ fd.append("_subject",`New Application: ${job.title} | ${name} | ${phone} | ${email}`);
+ fd.append("_cc",CONFIG.ccEmail);fd.append("_replyto",email);fd.append("_template","table");fd.append("_captcha","false");
+ try{
+  const res=await fetch("https://formsubmit.co/ajax/"+CONFIG.primaryEmail,{method:"POST",body:fd,headers:{Accept:"application/json"}});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||data.success==="false"||data.success===false)throw 0;
+  try{localStorage.setItem(key,"1")}catch(_){}
+  showDone();
+ }catch(_){
+  const body=encodeURIComponent("Application for "+job.title+"\n\n"+rows.map(r=>r[1]+": "+(r[2]||"-")).join("\n")+"\n\n(Please attach your CV.)");
+  const sub=encodeURIComponent(`Application: ${job.title} | ${name} | ${phone} | ${email}`);
+  fail(`We could not send your application. Please check your connection and try again, or <a href="mailto:${CONFIG.primaryEmail}?cc=${CONFIG.ccEmail}&subject=${sub}&body=${body}">send it by email instead</a> and attach your CV.`)}
+});
+function fail(m){box.innerHTML=m;box.style.display="block";btn.disabled=false;btn.textContent="SUBMIT APPLICATION";box.scrollIntoView({behavior:"smooth",block:"center"})}
+function showDone(){form.style.display="none";$("#done").style.display="block";$("#ov").scrollTop=0;$("#done").focus()}
+</script>
+</body>
+</html>

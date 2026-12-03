@@ -191,10 +191,14 @@ const DOCS=["F. Documents",[
 const JOBS=[
 {
  id:"broker",title:"Real Estate Agent",sub:"Male / Female \u00b7 Dubai, UAE",
- points:["Advise buyers, sellers, landlords and tenants","Generate leads and close sales and leasing deals","RERA BRN card holders are preferred"],
- sections:[PERSONAL,EDUC,
+points: ["Minimum 2 years of UAE real estate experience","Strong knowledge of the Dubai property market","Proven experience in property sales and leasing","Excellent communication and negotiation skills",
+  "Ability to generate and convert leads independently",
+  "Strong client relationship-building and networking skills",
+  "Existing client database preferred",
+  "Valid UAE driving licence is an advantage"],
+  sections:[PERSONAL,EDUC,
   ["C. Real Estate Experience",[
-   {n:"Do you hold a valid RERA BRN card?",t:"select",o:["Yes","No","In progress"],r:1},{n:"RERA BRN Number",t:"text"},
+   
    {n:"Years of Real Estate Experience",t:"select",o:EXP,r:1},{n:"Years of Dubai Market Experience",t:"select",o:EXP},
    {n:"Specialisation",t:"multi",o:L("Off-plan Sales|Secondary Sales|Leasing|Commercial|Luxury and Villas|Investment Advisory"),w:1},
    {n:"Areas of Expertise",t:"multi",o:L("Downtown Dubai|Dubai Marina|Palm Jumeirah|Business Bay|JVC|Dubai Hills|Dubai South|Other Areas"),w:1},
@@ -216,8 +220,17 @@ const JOBS=[
 },
 {
  id:"admin",title:"Office Administrator",sub:"Male / Female \u00b7 Dubai, UAE",
- points:["Support daily office operations and the sales team","Manage correspondence, documents and scheduling","Real estate experience is an advantage"],
- sections:[PERSONAL,EDUC,
+points: [
+  "Previous office administration experience is preferred",
+  "Excellent communication and interpersonal skills",
+  "Proficiency in English (spoken and written)",
+  "Good knowledge of MS Office and computer applications",
+  "Strong organizational and multitasking abilities",
+  "Ability to manage office operations and documentation",
+  "Professional approach to client communication",
+  "Knowledge of the UAE real estate industry is an advantage"
+],
+  sections:[PERSONAL,EDUC,
   ["C. Professional Experience",[
    {n:"Previous work experience",t:"radio",o:YN},{n:"Total Years of Experience",t:"select",o:EXP},
    {n:"Previous Job Title",t:"text"},{n:"Previous Company",t:"text"},

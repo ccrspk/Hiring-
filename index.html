@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(window.top!==window.self&&location.search.indexOf("tc_sent=1")>-1){document.write("<p>sent</p>");window.stop()}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TERRA &amp; CIELO | Dubai Real Estate</title>
@@ -90,10 +91,34 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 .sub .btn{width:100%;max-width:360px}
 .alert{display:none;background:#f4e3e3;border:1px solid var(--err);color:var(--err);padding:12px 14px;margin-top:18px;font-size:14px;border-radius:2px}
 .alert a{color:var(--err);font-weight:600}
-.done{display:none;padding:56px 32px;text-align:center}
-.done h3{font:600 30px/1.2 var(--serif);margin:0 0 16px;letter-spacing:.04em}
-.done p{max-width:480px;margin:10px auto;color:var(--slate)}
-.tick{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-size:28px;line-height:52px;margin:0 auto 20px}
+.done{display:none;padding:56px 32px 48px;text-align:center}
+.done h3{font:600 28px/1.25 var(--serif);margin:26px 0 14px;letter-spacing:.05em}
+.done p{max-width:500px;margin:10px auto;color:var(--slate)}
+.done p.big{color:var(--navy);font-size:19px;font-weight:500}
+.mark{display:block;margin:0 auto}
+.mark circle,.mark path{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mark .c{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.1s .2s ease forwards}
+.mark .h{stroke:var(--navy);stroke-dasharray:100;stroke-dashoffset:100;animation:draw .9s .9s ease forwards}
+.mark .k{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s 1.4s ease forwards}
+.wm{font:600 24px var(--serif);color:var(--navy);margin-top:18px;opacity:0;letter-spacing:.5em;animation:wm 1.5s 1.5s ease forwards}
+.wm i{font-style:normal;color:var(--gold)}
+.rise{opacity:0;transform:translateY(10px);animation:rise .8s var(--d,2s) ease forwards}
+.refbox{display:inline-block;border:1px solid var(--sand);background:var(--white);padding:8px 18px;border-radius:2px;font-size:13px;color:var(--slate);margin-top:8px}
+.refbox b{color:var(--navy);letter-spacing:.06em;margin-left:6px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes wm{to{opacity:1;letter-spacing:.16em}}
+@keyframes rise{to{opacity:1;transform:none}}
+.sending{display:none;position:fixed;inset:0;z-index:60;background:rgba(27,42,74,.9);align-items:center;justify-content:center;padding:20px}
+.sending.on{display:flex}
+.sbox{background:var(--cream);border-top:3px solid var(--gold);border-radius:4px;padding:36px 32px;max-width:400px;width:100%;text-align:center}
+.spin{width:52px;height:52px;margin:0 auto 20px;border:2px solid var(--sand);border-top-color:var(--gold);border-radius:50%;animation:rot 1s linear infinite}
+.sbox h4{font:600 24px var(--serif);margin:0 0 6px}
+.sbox p{margin:0;color:var(--slate);font-size:14px;min-height:22px}
+.prog{height:3px;background:var(--sand);margin-top:22px;overflow:hidden;border-radius:2px}
+.prog i{display:block;height:100%;width:40%;background:var(--gold);animation:slide 1.4s ease-in-out infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
+@media(prefers-reduced-motion:reduce){.mark *{stroke-dashoffset:0!important}.wm,.rise{opacity:1!important;transform:none!important;letter-spacing:.16em}.rise{letter-spacing:normal}}
 @media(max-width:700px){.jobs{grid-template-columns:1fr}.card{padding:26px 22px}.grid{grid-template-columns:1fr}form{padding:4px 20px 28px}.mh{padding:24px 50px 20px 20px}.hero{padding:64px 0 56px}.cd{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -124,6 +149,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 
 <footer>&copy; <span id="yr"></span> TERRA &amp; CIELO. All rights reserved. &middot; <a href="mailto:info@terracielo.ae">info@terracielo.ae</a></footer>
 
+<div class="sending" id="sending" role="status" aria-live="polite"><div class="sbox"><div class="spin"></div><h4>Sending your application</h4><p id="sendmsg">Preparing your application...</p><div class="prog"><i></i></div></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
  <div class="modal">
   <button class="x" id="close" type="button" aria-label="Close application form">&times;</button>
@@ -140,12 +166,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
     <p class="note">Your details and CV are sent securely to our recruitment team and used only for this vacancy.</p>
   </form>
   <div class="done" id="done" tabindex="-1">
-    <div class="tick">&#10003;</div>
-    <h3>APPLICATION SUBMITTED SUCCESSFULLY!</h3>
-    <p>Thank you for your interest in joining TERRA &amp; CIELO.</p>
-    <p>We have received your application and appreciate your interest in becoming part of our team.</p>
-    <p>Our recruitment team will review your application and contact shortlisted candidates.</p>
-    <p><button class="btn ghost" id="done-close" type="button" style="margin-top:18px">CLOSE</button></p>
+    <svg class="mark" viewBox="0 0 120 112" width="120" height="112" aria-hidden="true">
+      <circle class="c" cx="60" cy="50" r="38"/><path class="h" d="M10 98H110"/><path class="k" d="M43 51l12 12 23-25"/>
+    </svg>
+    <div class="wm">TERRA <i>&amp;</i> CIELO</div>
+    <h3 class="rise" style="--d:2s">APPLICATION SUBMITTED SUCCESSFULLY!</h3>
+    <p class="rise big" style="--d:2.2s" id="thanks">Thank you for applying.</p>
+    <p class="rise" style="--d:2.4s">Thank you for your interest in joining TERRA &amp; CIELO. We have received your application and appreciate your interest in becoming part of our team.</p>
+    <p class="rise" style="--d:2.6s">Our recruitment team will review your application and TERRA &amp; CIELO will notify you shortly. Shortlisted candidates will be contacted directly.</p>
+    <div class="rise" style="--d:2.8s"><span class="refbox">Application reference<b id="refno"></b></span></div>
+    <p class="rise" style="--d:3s"><button class="btn ghost" id="done-close" type="button" style="margin-top:14px">CLOSE</button></p>
   </div>
  </div>
 </div>
@@ -355,6 +385,32 @@ function makePDF(rows,ref,stamp,cvName){
 
 /* ================= SUBMIT ================= */
 const form=$("#form"),btn=$("#submit"),box=$("#alert");
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const say=t=>$("#sendmsg").textContent=t;
+
+/* Sends a real multipart form (text + files) through a hidden frame. No size or CORS limits of fetch. */
+function sendViaFrame(fields,files,timeoutMs){
+ return new Promise((resolve,reject)=>{
+  const fname="tc_frame_"+Date.now(),fr=document.createElement("iframe");
+  fr.name=fname;fr.title="submission";fr.style.display="none";document.body.appendChild(fr);
+  const f=document.createElement("form");
+  f.method="POST";f.enctype="multipart/form-data";f.acceptCharset="UTF-8";f.target=fname;f.style.display="none";
+  f.action="https://formsubmit.co/"+CONFIG.primaryEmail;
+  fields.forEach(([k,v])=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;f.appendChild(i)});
+  files.forEach(([k,file])=>{const i=document.createElement("input");i.type="file";i.name=k;const dt=new DataTransfer();dt.items.add(file);i.files=dt.files;f.appendChild(i)});
+  document.body.appendChild(f);
+  let finished=false,t0=0;
+  const end=ok=>{if(finished)return;finished=true;clearTimeout(timer);setTimeout(()=>{f.remove();fr.remove()},800);ok?resolve():reject()};
+  const timer=setTimeout(()=>end(false),timeoutMs);
+  fr.addEventListener("load",()=>{
+   if(Date.now()-t0<500)return;                      /* ignore the empty initial load */
+   if(!/^https?:/.test(location.protocol))return end(true);   /* opened from a local file: cannot verify */
+   try{end(fr.contentWindow.location.search.indexOf("tc_sent=1")>-1)}catch(_){end(false)}  /* still on formsubmit.co = not delivered */
+  });
+  t0=Date.now();f.submit();
+ });
+}
+
 form.addEventListener("submit",async e=>{
  e.preventDefault();box.style.display="none";
  let first=null,ok=true;
@@ -362,43 +418,52 @@ form.addEventListener("submit",async e=>{
  ["accurate","consent"].forEach(id=>{if(!checkBox(id)){ok=false;first=first||$("#"+id)}});
  if(!ok){first.scrollIntoView({behavior:"smooth",block:"center"});return}
 
- /* collect answers */
  const rows=[];document.querySelectorAll("#fields .f").forEach(b=>{if(b.dataset.t!=="file")rows.push([b.dataset.s,b.dataset.n,val(b)])});
  const get=k=>(rows.find(r=>r[1]===k)||[])[2]||"";
  const name=get("Full Name"),email=get("Email Address"),phone=get("Contact Number");
  const cv=$("#fields input[type=file]").files[0];
 
- if($("#honey").value||(Date.now()-opened)/1000<CONFIG.minFillSeconds){showDone();return}  /* bots: silently dropped */
+ if($("#honey").value||(Date.now()-opened)/1000<CONFIG.minFillSeconds){showDone(name,"");return}  /* bots: silently dropped */
  const key="tc_applied_"+job.id+"_"+email.toLowerCase();
  try{if(localStorage.getItem(key)){fail("You have already applied for this position with this email address. We have your application.");return}}catch(_){}
 
- btn.disabled=true;btn.textContent="SENDING...";
+ btn.disabled=true;$("#sending").classList.add("on");say("Preparing your application...");
  const stamp=new Date().toLocaleString("en-GB",{timeZone:"Asia/Dubai",dateStyle:"medium",timeStyle:"short"})+" (Dubai)";
  const ref="TC-"+job.id.slice(0,3).toUpperCase()+"-"+Date.now().toString(36).toUpperCase();
- const fd=new FormData();
- fd.append("Position",job.title);fd.append("Reference",ref);fd.append("Submitted",stamp);
- rows.forEach(([s,k,v])=>fd.append(k,v||"-"));
- fd.append("CV file",cv.name);
- fd.append("attachment",cv,cv.name);
+
+ const fields=[["Position",job.title],["Reference",ref],["Submitted",stamp]];
+ rows.forEach(([s,k,v])=>fields.push([k,v||"-"]));
+ fields.push(["CV file",cv.name]);
+ const files=[["attachment",cv]];
+ await wait(600);say("Creating your application PDF...");
  try{
   const pdf=makePDF(rows,ref,stamp,cv.name);
-  fd.append("application_pdf",pdf,`Application_${slug(job.title)}_${slug(name)}.pdf`);
- }catch(_){ /* PDF library blocked: the email table and CV are still sent */ }
- fd.append("_subject",`New Application: ${job.title} | ${name} | ${phone} | ${email}`);
- fd.append("_cc",CONFIG.ccEmail);fd.append("_replyto",email);fd.append("_template","table");fd.append("_captcha","false");
+  files.push(["application_pdf",new File([pdf],`Application_${slug(job.title)}_${slug(name)}.pdf`,{type:"application/pdf"})]);
+ }catch(_){ /* PDF library blocked: the table email and CV are still sent */ }
+ await wait(600);say("Attaching your CV and sending to our recruitment team...");
+
+ fields.push(["_subject",`New Application: ${job.title} | ${name} | ${phone} | ${email}`],
+  ["_cc",CONFIG.ccEmail],["_replyto",email],["email",email],["_template","table"],["_captcha","false"],
+  ["_autoresponse",`Dear ${name}, thank you for applying for the ${job.title} position at TERRA & CIELO. We have received your application (reference ${ref}). Our recruitment team will review it and notify you shortly. Kind regards, TERRA & CIELO Recruitment`]);
+ if(/^https?:/.test(location.protocol))fields.push(["_next",location.origin+location.pathname+"?tc_sent=1"]);
+
  try{
-  const res=await fetch("https://formsubmit.co/ajax/"+CONFIG.primaryEmail,{method:"POST",body:fd,headers:{Accept:"application/json"}});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok||data.success==="false"||data.success===false)throw 0;
+  await Promise.all([sendViaFrame(fields,files,90000),wait(2200)]);
   try{localStorage.setItem(key,"1")}catch(_){}
-  showDone();
+  showDone(name,ref);
  }catch(_){
   const body=encodeURIComponent("Application for "+job.title+"\n\n"+rows.map(r=>r[1]+": "+(r[2]||"-")).join("\n")+"\n\n(Please attach your CV.)");
   const sub=encodeURIComponent(`Application: ${job.title} | ${name} | ${phone} | ${email}`);
-  fail(`We could not send your application. Please check your connection and try again, or <a href="mailto:${CONFIG.primaryEmail}?cc=${CONFIG.ccEmail}&subject=${sub}&body=${body}">send it by email instead</a> and attach your CV.`)}
+  fail(`We could not confirm that your application was delivered. Please check your connection and press submit again, or <a href="mailto:${CONFIG.primaryEmail}?cc=${CONFIG.ccEmail}&subject=${sub}&body=${body}">send it by email instead</a> and attach your CV.`)}
 });
-function fail(m){box.innerHTML=m;box.style.display="block";btn.disabled=false;btn.textContent="SUBMIT APPLICATION";box.scrollIntoView({behavior:"smooth",block:"center"})}
-function showDone(){form.style.display="none";$("#done").style.display="block";$("#ov").scrollTop=0;$("#done").focus()}
+function fail(m){$("#sending").classList.remove("on");box.innerHTML=m;box.style.display="block";btn.disabled=false;btn.textContent="SUBMIT APPLICATION";box.scrollIntoView({behavior:"smooth",block:"center"})}
+function showDone(name,ref){
+ $("#sending").classList.remove("on");
+ const fn=(name||"").trim().split(/\s+/)[0];
+ $("#thanks").textContent="Thank you for applying"+(fn?", "+fn:"")+" - your "+job.title+" application is with our team.";
+ $("#refno").textContent=ref?" "+ref:" -";
+ form.style.display="none";const d=$("#done");d.style.display="none";void d.offsetWidth;d.style.display="block";
+ $("#ov").scrollTop=0;d.focus({preventScroll:true})}
 </script>
 </body>
 </html>

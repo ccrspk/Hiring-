@@ -115,7 +115,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 .sbox h4{font:600 24px var(--serif);margin:0 0 6px}
 .sbox p{margin:0;color:var(--slate);font-size:14px;min-height:22px}
 .prog{height:3px;background:var(--sand);margin-top:22px;overflow:hidden;border-radius:2px}
-.prog i{display:block;height:100%;width:40%;background:var(--gold);animation:slide 1.4s ease-in-out infinite}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+.pct{font:600 40px/1 var(--serif);color:var(--navy);margin:0 0 8px}
 @keyframes rot{to{transform:rotate(360deg)}}
 @keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
 @media(prefers-reduced-motion:reduce){.mark *{stroke-dashoffset:0!important}.wm,.rise{opacity:1!important;transform:none!important;letter-spacing:.16em}.rise{letter-spacing:normal}}
@@ -149,7 +150,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 
 <footer>&copy; <span id="yr"></span> TERRA &amp; CIELO. All rights reserved. &middot; <a href="mailto:info@terracielo.ae">info@terracielo.ae</a></footer>
 
-<div class="sending" id="sending" role="status" aria-live="polite"><div class="sbox"><div class="spin"></div><h4>Sending your application</h4><p id="sendmsg">Preparing your application...</p><div class="prog"><i></i></div></div></div>
+<div class="sending" id="sending" role="status" aria-live="polite"><div class="sbox"><div class="spin"></div><h4>Sending your application</h4><div class="pct" id="pct">0%</div><p id="sendmsg">Preparing your application...</p><div class="prog"><i id="pbar"></i></div><p style="margin-top:14px;font-size:12px">Please keep this page open until it finishes.</p></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
  <div class="modal">
   <button class="x" id="close" type="button" aria-label="Close application form">&times;</button>
@@ -185,8 +186,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 /* ================= CONFIGURATION ================= */
 const CONFIG={
   launchDate:"2026-12-18T09:00:00+04:00",   // 15 days from 3 Dec 2026 (Dubai time). Change if you publish later.
-  primaryEmail:"info@terracielo.ae",
-  ccEmail:"admin@terra.cielo.ae",
+  primaryEmail:"callmeccr.np@gmail.com",
+  ccEmail:"info@terracielo.ae",
+  recipients:["callmeccr.np@gmail.com","info@terracielo.ae"],   // each address gets its OWN email
   maxCvMB:5,
   minFillSeconds:25
 };
@@ -387,15 +389,31 @@ function makePDF(rows,ref,stamp,cvName){
 const form=$("#form"),btn=$("#submit"),box=$("#alert");
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const say=t=>$("#sendmsg").textContent=t;
+let pNow=0;const setP=n=>{n=Math.round(Math.min(100,Math.max(pNow,n)));pNow=n;$("#pct").textContent=n+"%";$("#pbar").style.width=n+"%"};
+
+/* Main sender: XMLHttpRequest gives REAL upload progress and a readable server answer. One call = one recipient. */
+function sendXHR(email,fields,files,p0,p1,label){
+ return new Promise((resolve,reject)=>{
+  const fd=new FormData();fields.forEach(([k,v])=>fd.append(k,v));files.forEach(([k,f])=>fd.append(k,f,f.name));
+  const x=new XMLHttpRequest();x.open("POST","https://formsubmit.co/ajax/"+email);
+  x.setRequestHeader("Accept","application/json");x.timeout=120000;
+  x.upload.onprogress=e=>{if(e.lengthComputable){setP(p0+e.loaded/e.total*(p1-p0)*.85);say(label+" - uploading "+Math.round(e.loaded/e.total*100)+"%")}};
+  x.upload.onload=()=>{setP(p0+(p1-p0)*.9);say(label+" - delivering...")};
+  x.onload=()=>{let d={};try{d=JSON.parse(x.responseText)}catch(_){}
+   const ok=x.status>=200&&x.status<300&&(d.success===true||d.success==="true");
+   if(!ok)console.warn("Mail service answer for "+email+":",x.status,x.responseText);
+   setP(p1);resolve({ok,msg:String(d.message||"")})};
+  x.onerror=()=>reject(new Error("network"));x.ontimeout=()=>reject(new Error("timeout"));
+  x.send(fd)})}
 
 /* Sends a real multipart form (text + files) through a hidden frame. No size or CORS limits of fetch. */
-function sendViaFrame(fields,files,timeoutMs){
+function sendViaFrame(email,fields,files,timeoutMs){
  return new Promise((resolve,reject)=>{
   const fname="tc_frame_"+Date.now(),fr=document.createElement("iframe");
   fr.name=fname;fr.title="submission";fr.style.display="none";document.body.appendChild(fr);
   const f=document.createElement("form");
   f.method="POST";f.enctype="multipart/form-data";f.acceptCharset="UTF-8";f.target=fname;f.style.display="none";
-  f.action="https://formsubmit.co/"+CONFIG.primaryEmail;
+  f.action="https://formsubmit.co/"+email;
   fields.forEach(([k,v])=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;f.appendChild(i)});
   files.forEach(([k,file])=>{const i=document.createElement("input");i.type="file";i.name=k;const dt=new DataTransfer();dt.items.add(file);i.files=dt.files;f.appendChild(i)});
   document.body.appendChild(f);
@@ -427,7 +445,7 @@ form.addEventListener("submit",async e=>{
  const key="tc_applied_"+job.id+"_"+email.toLowerCase();
  try{if(localStorage.getItem(key)){fail("You have already applied for this position with this email address. We have your application.");return}}catch(_){}
 
- btn.disabled=true;$("#sending").classList.add("on");say("Preparing your application...");
+ btn.disabled=true;$("#sending").classList.add("on");pNow=0;say("Preparing your application...");setP(3);
  const stamp=new Date().toLocaleString("en-GB",{timeZone:"Asia/Dubai",dateStyle:"medium",timeStyle:"short"})+" (Dubai)";
  const ref="TC-"+job.id.slice(0,3).toUpperCase()+"-"+Date.now().toString(36).toUpperCase();
 
@@ -435,28 +453,47 @@ form.addEventListener("submit",async e=>{
  rows.forEach(([s,k,v])=>fields.push([k,v||"-"]));
  fields.push(["CV file",cv.name]);
  const files=[["attachment",cv]];
- await wait(600);say("Creating your application PDF...");
+ await wait(600);say("Creating your application PDF...");setP(10);
  try{
   const pdf=makePDF(rows,ref,stamp,cv.name);
   files.push(["application_pdf",new File([pdf],`Application_${slug(job.title)}_${slug(name)}.pdf`,{type:"application/pdf"})]);
  }catch(_){ /* PDF library blocked: the table email and CV are still sent */ }
- await wait(600);say("Attaching your CV and sending to our recruitment team...");
+ await wait(600);say("Attaching your CV...");setP(18);
 
  fields.push(["_subject",`New Application: ${job.title} | ${name} | ${phone} | ${email}`],
-  ["_cc",CONFIG.ccEmail],["_replyto",email],["email",email],["_template","table"],["_captcha","false"],
-  ["_autoresponse",`Dear ${name}, thank you for applying for the ${job.title} position at TERRA & CIELO. We have received your application (reference ${ref}). Our recruitment team will review it and notify you shortly. Kind regards, TERRA & CIELO Recruitment`]);
+  ["_replyto",email],["email",email],["_template","table"],["_captcha","false"]);
  if(/^https?:/.test(location.protocol))fields.push(["_next",location.origin+location.pathname+"?tc_sent=1"]);
 
- try{
-  await Promise.all([sendViaFrame(fields,files,90000),wait(2200)]);
+ /* Send a SEPARATE email to each address so both always receive it (progress 20% -> 95%) */
+ const R=CONFIG.recipients,results=[];
+ for(let i=0;i<R.length;i++){
+  const p0=20+i*(75/R.length),p1=20+(i+1)*(75/R.length),label="Email "+(i+1)+" of "+R.length;
+  const f=fields.slice();
+  if(i===0)f.push(["_autoresponse",`Dear ${name}, thank you for applying for the ${job.title} position at TERRA & CIELO. We have received your application (reference ${ref}). Our recruitment team will review it and notify you shortly. Kind regards, TERRA & CIELO Recruitment`]);
+  say(label+" - connecting...");
+  let ok=false;
+  try{ok=(await sendXHR(R[i],f,files,p0,p1,label)).ok}
+  catch(_){
+   say(label+" - connection issue, trying backup route...");setP(p0+5);
+   try{await sendViaFrame(R[i],f,files,60000);ok=true}catch(__){}
+  }
+  results.push(ok);setP(p1);
+  say(ok?label+" - delivered \u2713":label+" - could not be confirmed");
+  await wait(500);
+ }
+ const sent=results.some(Boolean);
+ if(results.some(r=>!r))console.warn("Delivery results per recipient:",R.map((r,i)=>r+": "+(results[i]?"OK":"FAILED")));
+ if(sent){
+  setP(100);say("Application delivered. Thank you!");await wait(900);
   try{localStorage.setItem(key,"1")}catch(_){}
   showDone(name,ref);
- }catch(_){
+ }else{
+  pNow=0;
   const body=encodeURIComponent("Application for "+job.title+"\n\n"+rows.map(r=>r[1]+": "+(r[2]||"-")).join("\n")+"\n\n(Please attach your CV.)");
   const sub=encodeURIComponent(`Application: ${job.title} | ${name} | ${phone} | ${email}`);
-  fail(`We could not confirm that your application was delivered. Please check your connection and press submit again, or <a href="mailto:${CONFIG.primaryEmail}?cc=${CONFIG.ccEmail}&subject=${sub}&body=${body}">send it by email instead</a> and attach your CV.`)}
+  fail(`We could not confirm that your application was delivered. Please check your connection and press submit again, or <a href="mailto:${CONFIG.recipients[0]}?cc=${CONFIG.recipients[1]}&subject=${sub}&body=${body}">send it by email instead</a> and attach your CV.`)}
 });
-function fail(m){$("#sending").classList.remove("on");box.innerHTML=m;box.style.display="block";btn.disabled=false;btn.textContent="SUBMIT APPLICATION";box.scrollIntoView({behavior:"smooth",block:"center"})}
+function fail(m){$("#sending").classList.remove("on");pNow=0;box.innerHTML=m;box.style.display="block";btn.disabled=false;btn.textContent="SUBMIT APPLICATION";box.scrollIntoView({behavior:"smooth",block:"center"})}
 function showDone(name,ref){
  $("#sending").classList.remove("on");
  const fn=(name||"").trim().split(/\s+/)[0];
